@@ -65,7 +65,8 @@ class PangolinManager(AppManager):
         return self.memory_registry.available_managers
 
     def memory_init_args(self, memory_manager_name):
-        return self.memory_registry.get_manager_constructor_params(memory_manager_name)
+        return (self.memory_registry.get_manager_constructor_params(memory_manager_name),
+                     self.memory_registry.get_manager_constructor_doc_str(memory_manager_name))
 
     #### SKILLS ####
 
@@ -73,7 +74,8 @@ class PangolinManager(AppManager):
         return self.skills_registry.available_managers
 
     def skills_init_args(self, skill_manager_name):
-        return self.skills_registry.get_manager_constructor_params(skill_manager_name)
+        return (self.skills_registry.get_manager_constructor_params(skill_manager_name),
+                     self.skills_registry.get_manager_constructor_doc_str(skill_manager_name))
 
     #### TOOLBOX ####
 
@@ -81,7 +83,8 @@ class PangolinManager(AppManager):
         return self.toolbox_registry.available_managers
 
     def toolbox_init_args(self, toolbox_name):
-        return self.toolbox_registry.get_manager_constructor_params(toolbox_name)
+        return (self.toolbox_registry.get_manager_constructor_params(toolbox_name),
+                     self.toolbox_registry.get_manager_constructor_doc_str(toolbox_name))
 
     #### GUARDRAIL ####
 
@@ -89,7 +92,8 @@ class PangolinManager(AppManager):
         return self.guardrail_registry.available_managers
 
     def guardrail_init_args(self, guardrail_name):
-        return self.guardrail_registry.get_manager_constructor_params(guardrail_name)
+        return (self.guardrail_registry.get_manager_constructor_params(guardrail_name),
+                     self.guardrail_registry.get_manager_constructor_doc_str(guardrail_name))
     
     #### keys ####
     def available_keys(self):
@@ -148,7 +152,8 @@ class PangolinManager(AppManager):
 
             if name == 'memory_manager' or name == 'memory':
                 mem_args = []
-                for name, default, ann in self.memory_init_args(config.memory_manager_name):
+                params, _ = self.memory_init_args(config.memory_manager_name)
+                for name, default, ann  in params:
                     if name == 'self':
                         continue
                     mem_args.append(self._convert_param_type(name, default, ann, config.memory_manager_args))
@@ -162,7 +167,8 @@ class PangolinManager(AppManager):
                     args.append(None)
                     continue
                 skills_args = []
-                for name, default, ann in self.skills_init_args(config.skill_manager_name):
+                params, _ = self.skills_init_args(config.skill_manager_name)
+                for  name, default, ann in params:
                     if name == 'self':
                         continue
                     skills_args.append(self._convert_param_type(name, default, ann, config.skill_manager_args))
@@ -176,7 +182,8 @@ class PangolinManager(AppManager):
                     args.append(None)
                     continue
                 tbox_args = []
-                for name, default, ann in self.toolbox_init_args(config.toolbox_name):
+                params, _ = self.toolbox_init_args(config.toolbox_name)
+                for  name, default, ann in params:
                     if name == 'self':
                         continue
                     tbox_args.append(self._convert_param_type(name, default, ann, config.toolbox_args))
@@ -190,7 +197,8 @@ class PangolinManager(AppManager):
                     args.append(None)
                     continue
                 gr_args = []
-                for name, default, ann in self.guardrail_init_args(config.guardrail_name):
+                params, _ = self.guardrail_init_args(config.guardrail_name)
+                for name, default, ann in params:
                     if name == 'self':
                         continue
                     gr_args.append(self._convert_param_type(name, default, ann, config.guardrail_args))

@@ -15,3 +15,6 @@ class ComponentRegistry(Protocol):
 
     def get_manager(self, name: str, *args) -> Any:...
     ''' call the specified manager constructor with the provided args'''
+
+    def get_manager_constructor_doc_str(self, name: str) -> str:...
+    ''' if the __init__ method has a doc string this returns it'''

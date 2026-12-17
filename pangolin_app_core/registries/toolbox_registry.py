@@ -20,6 +20,7 @@ class ToolboxRegistry(ComponentRegistry):
 
     def register_manager(self, name, manager):
         init_sig = inspect.signature(manager.__init__)
+        init_doc_str = manager.__init__.__doc__
         init_params = []
 
         for param_name, param in init_sig.parameters.items():
@@ -30,7 +31,7 @@ class ToolboxRegistry(ComponentRegistry):
             )
             init_params.append((param_name, default, param.annotation))
 
-        self._toolbox_manager_registry[name] = {'constructor': manager, 'constructor_params': init_params}
+        self._toolbox_manager_registry[name] = {'constructor': manager, 'constructor_params': init_params, 'doc_str': init_doc_str}
 
     def get_manager_constructor_params(self, name):
         if name in self._toolbox_manager_registry.keys():
@@ -39,3 +40,8 @@ class ToolboxRegistry(ComponentRegistry):
 
     def get_manager(self, name: str, *args):
         return self._toolbox_manager_registry[name]['constructor'](*args)
+
+    def get_manager_constructor_doc_str(self, name):
+        if name in self._toolbox_manager_registry.keys():
+            return self._toolbox_manager_registry[name]['doc_str']
+        return ''

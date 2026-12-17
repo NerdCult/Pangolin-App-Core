@@ -33,6 +33,7 @@ class PangolinRuntimeRegistry(RuntimeRegistry):
         '''
         init_sig = inspect.signature(provider_class.__init__)
         factory_sig = inspect.signature(factory)
+        factory_doc_str = inspect.getdoc(factory)
         prov_init_params = []
         factory_params = []
 
@@ -56,7 +57,8 @@ class PangolinRuntimeRegistry(RuntimeRegistry):
             'constructor': provider_class, 
             'constructor_params': prov_init_params,
             'factory': factory,
-            'factory_params': factory_params}
+            'factory_params': factory_params,
+            'factory_doc_string': factory_doc_str}
 
     @property
     def available_apis(self):
